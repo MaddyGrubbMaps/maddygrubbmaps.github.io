@@ -1,0 +1,164 @@
+{
+ "built": "2026-12-29 13:30",
+ "project": "grte-sample",
+ "grade": {
+  "edges": [
+   5,
+   8,
+   10,
+   15,
+   20,
+   30
+  ],
+  "labels": [
+   "<5%",
+   "5-8%",
+   "8-10%",
+   "10-15%",
+   "15-20%",
+   "20-30%",
+   ">30%"
+  ],
+  "colors": [
+   "#FFFFFF",
+   "#FFEC8E",
+   "#FECC5C",
+   "#FFAC70",
+   "#F2908D",
+   "#C7859D",
+   "#73819C"
+  ]
+ },
+ "xslope": {
+  "edges": [
+   2,
+   5,
+   8,
+   10,
+   15,
+   20
+  ],
+  "labels": [
+   "<2%",
+   "2-5%",
+   "5-8%",
+   "8-10%",
+   "10-15%",
+   "15-20%",
+   ">20%"
+  ],
+  "colors": [
+   "#FFFFFF",
+   "#FFEC8E",
+   "#FECC5C",
+   "#FFAC70",
+   "#F2908D",
+   "#C7859D",
+   "#73819C"
+  ]
+ },
+ "width": {
+  "edges": [
+   32,
+   36,
+   48,
+   60
+  ],
+  "labels": [
+   "<32 in",
+   "32-36 in",
+   "36-48 in",
+   "48-60 in",
+   "60+ in"
+  ],
+  "colors": [
+   "#C7859D",
+   "#FFAC70",
+   "#FECC5C",
+   "#FFEC8E",
+   "#FFFFFF"
+  ]
+ },
+ "check": {
+  "route": {
+   "grade_max": 5.0,
+   "xslope_max": 2.08,
+   "width_min": 36
+  },
+  "trail": {
+   "grade_max": 12.5,
+   "runs_ft": [
+    [
+     5.0,
+     200
+    ],
+    [
+     8.33,
+     30
+    ],
+    [
+     10.0,
+     10
+    ]
+   ],
+   "steep_pct": 8.33,
+   "steep_share": 30,
+   "xslope_max": 5.0,
+   "xslope_max_paved": 2.08,
+   "width_min": 36
+  },
+  "firm_stable": [
+   "Boardwalk / Decking",
+   "Concrete / Asphalt",
+   "Stabilized Natural Surface"
+  ],
+  "connect_min_ft": 0,
+  "xslope_fill_mi": 0.2
+ },
+ "levels": [
+  {
+   "layer": "blend5",
+   "piece_m": 50,
+   "blur_m": 200
+  },
+  {
+   "layer": "blend4",
+   "piece_m": 25,
+   "blur_m": 100
+  },
+  {
+   "layer": "blend3",
+   "piece_m": 10,
+   "blur_m": 50
+  },
+  {
+   "layer": "blend2",
+   "piece_m": 5,
+   "blur_m": 25.0
+  },
+  {
+   "layer": "blend1",
+   "piece_m": 5,
+   "blur_m": 12.0
+  },
+  {
+   "layer": "chunks",
+   "piece_m": 5,
+   "blur_m": 0
+  }
+ ],
+ "counts": {
+  "chunks": 5356,
+  "segments": 11,
+  "trails": 3,
+  "trails_with_profile": 0,
+  "photos": 0,
+  "park_units": 1
+ },
+ "bounds": [
+  -110.56058,
+  43.87012,
+  -110.49838,
+  43.91874
+ ]
+}

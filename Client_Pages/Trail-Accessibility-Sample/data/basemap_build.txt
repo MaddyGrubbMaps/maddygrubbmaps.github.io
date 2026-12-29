@@ -1,0 +1,1 @@
+Protomaps build 20261229.pmtiles; zoom 0-6 over [-110.711, 43.72, -110.348, 44.069]; to zoom 7 over [-110.711, 43.72, -110.348, 44.069]; to zoom 9 over [-110.711, 43.72, -110.348, 44.069]; to zoom 15 within 16 km of the trails

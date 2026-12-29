@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trail Accessibility Viewer: Sample: Trail Accessibility</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="fonts.css">
+<!-- base.css: colours, fonts, popups, tables and controls; site.css: the layout -->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="brand-sub">Sample data: Two Ocean Lake and Emma Matilda Lake trails, Grand Teton National Park</span>
+    <h1><a id="home" href="#/">Trail Accessibility Viewer: Sample</a></h1>
+  </div>
+  <nav class="switches" aria-label="Site controls">
+    <div class="park-pick">
+      <span id="park-label">Park</span>
+      <div class="dd">
+        <button id="park-btn" class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="park-label park-btn">All parks</button>
+        <ul id="park-menu" class="dd-menu" role="listbox" aria-labelledby="park-label" tabindex="-1" hidden></ul>
+      </div>
+    </div>
+    <div class="find dd" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>
+      <input id="find" type="search" role="combobox" aria-label="Find a trail" placeholder="Find a trail" autocomplete="off" spellcheck="false"
+        aria-expanded="false" aria-controls="find-menu" aria-autocomplete="list">
+      <ul id="find-menu" class="dd-menu" role="listbox" aria-label="Trails" hidden></ul>
+    </div>
+    <div class="pillset icons" role="group" aria-label="View">
+      <button class="pill" data-view="map" aria-pressed="true" aria-label="Map view" title="Map view">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+      <button class="pill" data-view="list" aria-pressed="false" aria-label="List view" title="List view">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.500 6h.010M3.500 12h.010M3.500 18h.010"/></svg></button>
+    </div>
+    <div class="settings-pick">
+      <button id="settings-btn" class="gear" type="button" title="Settings" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="sr-only">Settings</span></button>
+      <div id="settings" class="settings" role="group" aria-label="Settings" hidden>
+        <div class="lbl" id="units-lbl">Measurements</div>
+        <div class="seg-control" role="group" aria-labelledby="units-lbl">
+          <button type="button" data-units="imperial" aria-pressed="true">Imperial</button>
+          <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+        </div>
+        <div class="lbl">About the data</div>
+        <button type="button" class="btn ghost small" id="methods-btn">Methods</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel" aria-label="Details">
+    <div class="panel-top">
+      <nav id="crumbs" class="crumbs" aria-label="You are here"></nav>
+      <div id="tabs" class="tabs" role="tablist" aria-label="What the panel shows"></div>
+    </div>
+    <div id="tab-body" role="tabpanel" tabindex="-1"></div>
+  </aside>
+  <section class="stage">
+    <button id="panel-toggle" class="panel-toggle" type="button" aria-expanded="true" aria-controls="panel" title="Hide the side panel">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      <span class="sr-only">Side panel</span></button>
+    <div id="map" aria-label="Map of trails"></div>
+    <button id="hover-btn" class="hover-btn" type="button" aria-pressed="false" hidden>Hover for values</button>
+    <div id="hover-card" class="hover-card" aria-hidden="true" hidden></div>
+    <div class="map-layers" id="map-layers">
+      <button id="layers-btn" class="layers-btn" type="button" aria-expanded="false" aria-controls="layers-panel" title="Map layers: barriers and park facilities">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.500 9 5 9-5"/></svg>
+        <span class="sr-only">Map layers: barriers and park facilities</span></button>
+      <section id="layers-panel" class="layers-panel" aria-label="Map layers: barriers and park facilities" hidden>
+        <header><h2>Map layers</h2><button id="layers-close" class="close" type="button" aria-label="Close map layers" title="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+        <div id="layers-body"></div>
+      </section>
+    </div>
+    <div id="list" class="list" hidden></div>
+  </section>
+</main>
+
+<dialog id="lightbox" class="lightbox" aria-label="Details"></dialog>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script src="vendor/basemaps.js"></script>
+<script src="vendor/maplibre-contour.min.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

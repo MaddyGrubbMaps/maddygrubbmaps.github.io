@@ -1,0 +1,45 @@
+{
+ "id": "grte-sample",
+ "title": "Trail Accessibility Viewer: Sample",
+ "subtitle": "Sample data: Two Ocean Lake and Emma Matilda Lake trails, Grand Teton National Park",
+ "owner": "Maddy Grubb Maps",
+ "park_word": "Park",
+ "all_parks_title": "Two Ocean Lake and Emma Matilda Lake trails",
+ "section_length_m": 5,
+ "offer_tables": false,
+ "features": {
+  "tabs": [
+   "data"
+  ],
+  "limits": false,
+  "park_picker": false,
+  "standards_toggle": true,
+  "breakdown": false,
+  "barriers": false,
+  "folding": false
+ },
+ "methods_link": {
+  "url": "https://maddygrubbmaps.com",
+  "label": "Created by Maddy Grubb Maps: maddygrubbmaps.com"
+ },
+ "analytics": {
+  "ga4": null
+ },
+ "map": {
+  "bounds": [
+   [
+    -110.711,
+    43.72
+   ],
+   [
+    -110.348,
+    44.069
+   ]
+  ],
+  "min_zoom": 10
+ },
+ "places": {
+  "source": "",
+  "note": ""
+ }
+}

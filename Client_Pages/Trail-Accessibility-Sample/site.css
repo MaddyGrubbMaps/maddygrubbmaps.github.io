@@ -1,0 +1,531 @@
+/* The layout: header, side panel, tabs, charts, list view. Loaded after base.css
+   (colours, fonts, popups, tables and controls). */
+
+/* ---------- one header: name, park, trail search, map | list, settings ---------- */
+.bar { gap: 20px; }
+.brand { flex: none; }
+.bar h1 a { color: inherit; text-decoration: none; }
+.bar h1 a:hover { text-decoration: underline; }
+.switches { flex: 1; min-width: 0; justify-content: flex-end; gap: 12px; }
+.dd-btn { min-width: 210px; }
+.find { position: relative; flex: 0 1 300px; min-width: 150px; margin-right: auto; display: flex; align-items: center; }
+.find > svg { position: absolute; left: 13px; color: var(--green-900); pointer-events: none; }
+.find input[type="search"] { border: 0; border-radius: var(--radius-pill); padding: 7px 14px 7px 36px; font-family: var(--font-label); font-size: 14px; color: var(--green-900); }
+.find input::placeholder { color: var(--green-700); opacity: .85; }
+.find input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.find .dd-menu { right: 0; min-width: 280px; max-height: 60vh; overflow-y: auto; }
+.find .dd-menu li { display: flex; flex-direction: column; white-space: normal; }
+.find .dd-menu li b { font-weight: 400; }
+.find .dd-menu li small { font-family: var(--font-body); font-size: 12px; color: var(--grey-700); }
+.find .dd-menu li.none { color: var(--grey-700); cursor: default; }
+.find .dd-menu li.none:hover { background: none; }
+.pillset.icons .pill { display: inline-flex; align-items: center; justify-content: center; padding: 6px 13px; }
+.bar :focus-visible { outline-color: #fff; }
+.settings .lbl + .seg-control { margin-bottom: 4px; }
+.settings .lbl { margin-top: 10px; }
+.settings .lbl:first-child { margin-top: 0; }
+.btn.small { padding: 4px 13px; font-size: 13px; margin: 0; }
+@media (max-width: 1180px) { .brand-sub { display: none; } .dd-btn { min-width: 170px; } }
+
+/* ---------- side panel: where you are, three tabs, then the tab's content ---------- */
+.panel { padding-top: 0; }
+.panel-top { position: sticky; top: 0; z-index: 6; margin: 0 -18px; background: var(--paper); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 9px 18px 7px; font-family: var(--font-label); font-size: 13px; color: var(--grey-700); }
+.crumbs button { border: 0; background: none; padding: 0; color: var(--teal-700); text-align: left; }
+.crumbs button:hover { text-decoration: underline; }
+.crumbs button[aria-current] { color: var(--grey-900); cursor: default; text-decoration: none; }
+.tabs { display: grid; grid-template-columns: 1.35fr 1fr .8fr; border-bottom: 1px solid #b4c4a6; }
+.tabs button { border: 0; background: none; padding: 9px 6px 8px; font-family: var(--font-label); font-size: 14.5px; color: var(--grey-700);
+  border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button:hover { color: var(--green-900); background: var(--green-100); }
+.tabs button[aria-selected="true"] { color: var(--green-900); border-bottom-color: var(--green-700); font-weight: 600; }
+.tabs button:focus-visible { outline-offset: -3px; }
+#tab-body { padding-top: 14px; }
+#tab-body:focus { outline: none; }
+.lvl { padding-bottom: 12px; }
+.lvl .note { margin: 10px 0 0; }
+.lvl .trail-top { margin-top: 10px; }
+.keynums { display: flex; gap: 22px; margin: 8px 0 0; }
+.keynums div { display: flex; flex-direction: column-reverse; }
+.keynums dd { margin: 0; font-family: var(--font-data); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.keynums dd small { font-size: 12px; font-weight: 400; color: var(--grey-700); }
+.keynums dt { font-family: var(--font-label); font-size: 12px; color: var(--grey-700); }
+.host:empty { display: none; }
+.view-seg { display: flex; margin: 0 0 6px; }
+.group .view-seg button { flex: 1; justify-content: center; }
+.group .seg-control.chart-pick { display: flex; flex-wrap: wrap; border-radius: 16px; margin-bottom: 8px; }
+.group .chart-pick button { flex: 1 1 auto; justify-content: center; padding: 5px 9px; font-size: 13px; white-space: nowrap; }
+.group-b > .hint:first-child { margin-top: 0; }
+.group-b .trail-list { margin-top: 0; }
+.group-b .trail-list button { padding: 7px 8px; margin: 0 -8px; width: calc(100% + 16px); }
+
+/* ---------- how the mileage breaks down: a real table whose middle column is drawn as bars ---------- */
+table.bars { width: 100%; border-collapse: collapse; font-size: 13.5px; table-layout: fixed; }
+table.bars th { text-align: left; font-weight: 400; padding: 3px 8px 3px 0; }
+table.bars tbody th { width: 34%; overflow-wrap: anywhere; }
+table.bars td { padding: 3px 0; }
+table.bars td.barcell { padding-right: 8px; }
+table.bars td.num { width: 62px; }
+table.bars td.num + td.num { width: 40px; }
+table.bars td.barcell i { display: block; height: 12px; min-width: 1px; border-radius: 3px; border: 1px solid #4a4338; box-sizing: border-box; }
+table.bars td.barcell i.na { border-style: dashed; background: repeating-linear-gradient(135deg, #fff 0 3px, #dcd8cc 3px 6px); }
+table.bars td.num { text-align: right; white-space: nowrap; font-family: var(--font-data); font-size: 12px; padding-left: 8px; }
+table.bars td.num + td.num { color: var(--grey-700); min-width: 38px; }
+table.bars tr.sum th, table.bars tr.sum td { border-top: 1px solid var(--grey-300); padding-top: 5px; }
+table.bars.two tbody th { width: 34%; overflow-wrap: normal; }
+table.bars.two td.num { width: 40px; }
+table.bars.two thead th { font-family: var(--font-label); font-size: 12px; color: var(--grey-700); padding-bottom: 2px; }
+
+/* ---------- along the trail: one strip per measure on the same distance axis ---------- */
+.strips { margin-top: 10px; }
+.strip-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; font-size: 13px; }
+.strip-area { grid-column: 2; grid-row: 1 / span 5; position: relative; display: grid; gap: 4px; align-self: stretch; cursor: crosshair; border-radius: 4px; }
+.strip-area svg { display: block; width: 100%; height: 13px; border: 1px solid #4a4338; border-radius: 3px; box-sizing: border-box; background: #fff; }
+.strip-cursor { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--teal-700); box-shadow: 0 0 0 1px #fff; pointer-events: none; }
+.strip-cursor[hidden] { display: none; }
+.strip-lbl { height: 13px; display: flex; align-items: center; white-space: nowrap; }
+.strip-ends { display: flex; justify-content: space-between; font-family: var(--font-data); font-size: 11.5px; color: var(--grey-700); margin: 3px 0 0; }
+.strip-out { margin: 6px 0 0; font-size: 13px; min-height: 2.6em; }
+.strip-key { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0 0; font-size: 12px; color: var(--grey-700); }
+.strip-key i { display: inline-block; width: 12px; height: 8px; border-radius: 2px; border: 1px solid #4a4338; margin-right: 4px; vertical-align: -1px; }
+
+/* ---------- standards tab ---------- */
+.check-list { padding: 0; margin: 0; }
+.check-list li { list-style: none; }
+.check-list button { margin: 0 -6px; width: calc(100% + 12px); }
+table.fix { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.fix th { text-align: left; font-family: var(--font-label); font-weight: 400; font-size: 12px; color: var(--grey-700); padding: 0 8px 3px 0; border-bottom: 1px solid var(--grey-300); }
+table.fix td { padding: 5px 8px 5px 0; border-bottom: 1px solid #ebe8e1; vertical-align: top; }
+table.fix td.nowrap { white-space: nowrap; padding-right: 0; }
+table.fix td.num { font-family: var(--font-data); font-size: 12.5px; white-space: nowrap; }
+table.fix small { display: block; color: var(--grey-700); font-size: 12px; }
+table.fix .linkish, .files .linkish { border: 0; background: none; padding: 0; color: var(--teal-700); font-family: var(--font-data); font-size: 12.5px; font-weight: 600; text-align: left; }
+table.fix .linkish:hover, .files .linkish:hover { text-decoration: underline; }
+table.fix tr.on td { background: var(--teal-100); }
+
+/* ---------- files tab ---------- */
+.files { list-style: none; margin: 0; padding: 0; }
+.files li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid #ebe8e1; }
+.files li:last-child { border-bottom: 0; }
+.files a { color: var(--teal-700); font-weight: 600; }
+.files .meta { font-family: var(--font-data); font-size: 12px; color: var(--grey-700); white-space: nowrap; text-align: right; }
+.files .pair { display: inline-flex; gap: 10px; }
+.files .linkish { font-family: var(--font-body); font-size: 14.5px; }
+
+/* ---------- list view: what it shows, and a download of the same table ---------- */
+.list-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 16px; background: var(--paper); border-bottom: 1px solid #cfd8c4; }
+.list-bar .count { margin: 0 auto 0 0; }
+.list .hint { padding: 16px; }
+table.data thead tr.groups th.std, table.data td.std { background-color: #eef4f3; }
+table.data .linkish.mono { font-family: var(--font-data); font-size: 12.5px; }
+
+/* ---------- methods ---------- */
+.lightbox .methods .pop-body h4 { font-family: var(--font-label); font-weight: 400; font-size: 15px; margin: 16px 0 4px; color: var(--green-900); }
+.lightbox .methods .pop-body dl.defs { display: block; font-size: 14.5px; }
+.lightbox .methods .pop-body dl.defs dt { color: var(--grey-900); font-weight: 700; margin-top: 8px; }
+.lightbox .methods .pop-body dl.defs dd { font-family: var(--font-body); font-size: 14.5px; max-width: 85ch; }
+
+/* ---------- 5 m section popup: the measure icons stay icon-sized (base.css sizes every popup image as a photo) ---------- */
+.pop .stats th img.ico { display: inline; width: 14px; height: 14px; max-height: none; margin: 0 6px 0 0; border-radius: 0; cursor: default; object-fit: contain; vertical-align: -2px; }
+.pop .stats th { font-style: normal; font-weight: 400; }
+
+/* ---------- filter by my limits: one ink, darker with every limit a section is inside ---------- */
+.flt-key { margin: 2px 0 10px; }
+.flt-key .lbl { display: block; margin: 0 0 4px; }
+.flt-key ol { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; font-family: var(--font-data); font-size: 12px; color: var(--grey-700); }
+.flt-key li { flex: 1; text-align: center; }
+.flt-key li i { display: block; height: 12px; margin-bottom: 3px; border: 1px solid #4a4338; border-left-width: 0; box-sizing: border-box; }
+.flt-key li:first-child i { border-left-width: 1px; border-radius: 4px 0 0 4px; }
+.flt-key li:last-child i { border-radius: 0 4px 4px 0; }
+.fmark { clip-path: none; }
+
+/* ---------- along the trail, large: the profile and every strip in their own viewer ---------- */
+.lightbox:has(.along-large) { width: min(94vw, 1180px); max-width: min(94vw, 1180px); }
+.strips.large { margin-top: 4px; }
+.strips.large .strip-grid { gap: 7px 14px; font-size: 14.5px; }
+.strips.large .strip-area { gap: 7px; }
+.strips.large .strip-area svg, .strips.large .strip-lbl { height: 24px; }
+.strips.large .strip-cursor { width: 3px; }
+.strips.large .strip-ends { font-size: 12.5px; }
+.strips.large .strip-key { font-size: 13px; gap: 3px 14px; margin: 8px 0 0; max-width: none; }
+.strips.large .strip-key b { font-family: var(--font-label); font-weight: 400; color: var(--grey-900); min-width: 104px; }
+.strips.large .strip-key i { width: 16px; height: 10px; }
+.strips.large .strip-out { font-size: 15px; margin-top: 12px; max-width: none; }
+/* the chart is set in from the left to leave room for the strip names; each strip starts and
+   ends where the chart's distance axis does (--a0, --a1: shares of the chart's width, read
+   from the chart image when the viewer opens) */
+.lightbox .along-large .pop-body > img { width: calc(100% - 64px); margin-left: 64px; margin-right: 0; }
+.strips.large { --a0: 0.07; --a1: 0.973; --x0: calc(64px + (100% - 64px) * var(--a0)); --x1: calc(64px + (100% - 64px) * var(--a1)); }
+.strips.large .strip-grid { display: block; position: relative; }
+.strips.large .strip-area, .strips.large .strip-ends { margin-left: var(--x0); margin-right: calc(100% - var(--x1)); }
+.strips.large .strip-lbl { position: absolute; top: calc(var(--row) * 31px); right: calc(100% - var(--x0) + 10px); }
+.lightbox .along-large .pop-body img.ico { width: 15px; height: 15px; }
+.group-h .btn.small { flex: none; }
+
+/* ---------- written summaries and notes: plain text, no box ---------- */
+.note { background: none; border: 0; border-radius: 0; padding: 0; }
+.note p { max-width: 62ch; }
+
+/* ---------- a trail's Summary Sheet, at the top of its page on every tab ---------- */
+.lvl .sheet { margin: 12px 0 0; }
+.lvl .sheet .btn.pdf { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 16px; font-size: 14.5px; }
+.lvl .sheet .btn.pdf small { font-size: 12px; opacity: .85; }
+
+/* ---------- a trail at a glance: its four measures, one line each, under its name ---------- */
+table.glance { width: 100%; border-collapse: collapse; margin: 12px 0 0; font-size: 14px; }
+table.glance th { text-align: left; font-family: var(--font-label); font-weight: 400; color: var(--grey-700); padding: 4px 10px 4px 0; white-space: nowrap; width: 1%; vertical-align: baseline; }
+table.glance th img.ico { margin-right: 7px; vertical-align: -2px; }
+table.glance td { padding: 4px 10px 4px 0; vertical-align: baseline; white-space: nowrap; color: var(--grey-700); }
+table.glance td[colspan] { white-space: normal; }
+table.glance td b { color: var(--grey-900); font-family: var(--font-data); font-size: 13px; font-weight: 600; }
+table.glance td small { font-size: 12.5px; }
+table.glance td .chip { color: var(--grey-900); }
+table.glance tr + tr th, table.glance tr + tr td { border-top: 1px solid #ebe8e1; }
+
+/* ---------- map layers: barriers and park facilities, under the zoom buttons ---------- */
+.map-layers { position: absolute; top: 84px; right: 10px; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-height: calc(100% - 130px); }
+.stage.list-on .map-layers { display: none; }
+.layers-btn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border: 0; border-radius: 8px; background: #fff; color: var(--green-900);
+  font-family: var(--font-label); font-size: 14px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .1); cursor: pointer; }
+.layers-btn:hover { background: var(--green-100); }
+.layers-btn[aria-expanded="true"] { background: var(--teal-700); color: #fff; }
+.layers-panel { width: 320px; max-width: calc(100vw - 40px); overflow-y: auto; background: var(--paper); border-radius: var(--radius); box-shadow: 0 2px 14px rgba(0, 0, 0, .22); }
+.layers-panel[hidden] { display: none; }
+.layers-panel > header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid #cfd8c4; }
+.layers-panel > header h2 { margin: 0; font-family: var(--font-label); font-weight: 400; font-size: 15px; color: var(--green-900); }
+.layers-panel > header .close { position: static; border: 1px solid #b4c4a6; background: #fff; border-radius: var(--radius-pill); padding: 3px 12px; font-size: 13px; color: var(--green-900); cursor: pointer; }
+.layers-panel .group-h { padding: 8px 14px; }
+.layers-panel .group-b { padding: 10px 14px 12px; }
+.layers-panel .place-key { font-size: 13px; }
+.layers-panel .group { margin: 0; }
+.layers-panel .group-h { border-bottom: 1px solid #b4c4a6; }
+
+/* ---------- the elevation profile chart sits straight on the page, with no frame ---------- */
+.profile { border: 0; border-radius: 0; background: none; }
+
+/* ---------- a trail's page: name, Summary Sheet, then "Trail Accessibility Information" ---------- */
+.lvl .sheet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 0; }
+.trail-info .keynums { margin: 0; }
+.trail-info .note { margin: 12px 0 0; }
+.trail-info .trail-top { margin: 10px 0 0; }
+
+/* ---------- meets my limits: four limits, one line each, and the answer in words ---------- */
+.lim .lbl { display: block; margin: 0 0 4px; }
+.lim .hint { margin: 0 0 10px; }
+.lim-row { padding: 9px 0 8px; border-top: 1px solid #ebe8e1; }
+.lim-row label, .lim-firm { display: flex; align-items: center; gap: 7px; font-size: 14.5px; }
+.lim-row label output { margin-left: auto; font-family: var(--font-data); font-size: 14px; font-weight: 600; color: var(--grey-900); }
+.lim-row input[type="range"] { width: 100%; margin: 7px 0 2px; accent-color: var(--teal-700); }
+.lim-firm .seg-control { margin-left: auto; }
+.lim-out { display: block; font-size: 12.5px; color: var(--grey-700); min-height: 1.3em; }
+.lim-result { margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid #b4c4a6; font-size: 15px; }
+.lim-result b { font-family: var(--font-data); font-size: 17px; }
+.lim-result .pct { color: var(--grey-700); }
+.lim-result small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--grey-700); }
+.lim-key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; font-size: 12.5px; color: var(--grey-700); }
+.lim-key i { display: inline-block; width: 22px; height: 8px; border-radius: 4px; border: 1px solid #4a4338; margin-right: 6px; vertical-align: 0; }
+
+/* ---------- every section of the side panel folds to its heading ---------- */
+.fold { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 6px 0 -6px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--green-900); cursor: pointer; }
+.fold:hover { background: rgba(0, 0, 0, .07); }
+.fold svg { transition: transform .15s; }
+.folded > .group-h .fold svg, .folded > .tai-h .fold svg { transform: rotate(-90deg); }
+.group-h > h2 { margin-right: auto; }
+.folded > .group-h, .folded > .tai-h { border-bottom-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .fold svg { transition: none; } }
+
+/* the Layers control is one square button, the size and look of the zoom buttons above it */
+.map-layers { top: 79px; }
+/* (never squeezed: when the panel under it grows taller than the room on the map, the panel scrolls) */
+.layers-btn { flex: none; box-sizing: border-box; width: 29px; height: 29px; min-width: 29px; min-height: 29px; padding: 0; gap: 0; justify-content: center; border-radius: 4px; color: #333; }
+.layers-panel { flex: 0 1 auto; min-height: 0; }
+.layers-btn svg { width: 17px; height: 17px; }
+
+/* a limit can be typed as well as dragged */
+.lim-head { display: flex; align-items: center; gap: 8px; }
+.lim-head label { flex: 1; min-width: 0; }
+.lim-num { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-data); font-size: 13px; color: var(--grey-700); }
+.lim-num input { width: 62px; padding: 3px 5px; border: 1px solid #b4c4a6; border-radius: 7px; background: #fff; text-align: right; font-family: var(--font-data); font-size: 14px; font-weight: 600; color: var(--grey-900); }
+.lim-num input:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 1px; }
+
+/* ---------- the Barriers section of a trail: a section like the others ---------- */
+.group.barriers h4 { font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: 14px; margin: 10px 0 4px; border-bottom: 1px solid var(--grey-900); padding-bottom: 2px; }
+.group.barriers h4:first-child { margin-top: 0; }
+
+/* ---------- a trail's title opens its Summary Sheet; so does the document button beside it ---------- */
+.trail-title { display: flex; align-items: flex-start; gap: 10px; }
+.trail-title h2 { margin: 0; flex: 1; min-width: 0; }
+.trail-title h2 a { color: inherit; text-decoration: none; }
+.trail-title h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.doc-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; border: 1px solid #b4c4a6; background: #fff; color: var(--teal-700); }
+.doc-btn:hover { background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
+
+/* ---------- files: a name and a download button on every row ---------- */
+.files li { align-items: center; }
+.files li > span:first-child { font-weight: 600; color: var(--grey-900); }
+.files li > a.open { font-weight: 600; color: var(--grey-900); text-decoration: underline; text-decoration-color: var(--teal-700); text-underline-offset: 3px; }
+.files li > a.open:hover { color: var(--teal-700); }
+.btn.dl { display: inline-flex; align-items: center; gap: 6px; flex: none; text-decoration: none; }
+.files .pair { gap: 6px; }
+/* the document button beside a trail's title: small, no outline */
+.doc-btn { width: 26px; height: 26px; border: 0; background: none; border-radius: 6px; margin-top: 2px; }
+.doc-btn svg { width: 17px; height: 17px; }
+.doc-btn:hover { background: var(--teal-100); color: var(--teal-700); }
+
+/* ---------- every header: its name on the left, its small buttons in the upper right ---------- */
+.lvl-title { display: flex; align-items: flex-start; gap: 8px; }
+.lvl-title h2 { margin: 0; flex: 1; min-width: 0; }
+.lvl-title h2 a { color: inherit; text-decoration: none; }
+.lvl-title h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.head-btns { flex: none; display: inline-flex; gap: 2px; margin: 1px -5px 0 0; }
+.head-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--teal-700); cursor: pointer; }
+.head-btn:hover { background: var(--teal-100); }
+
+/* ---------- stepping through photos from an open photo ---------- */
+.photo-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid #e3dfd5; background: var(--paper); font-family: var(--font-label); font-size: 12.5px; color: var(--grey-700); }
+.photo-nav[hidden] { display: none; }
+.lightbox .photo-nav { position: sticky; bottom: 0; justify-content: center; gap: 18px; padding: 9px 14px; font-size: 14px; }
+.lightbox .photo-nav button { width: 34px; height: 34px; }
+.photo-nav button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid #b4c4a6; border-radius: 50%; background: #fff; color: var(--green-900); cursor: pointer; }
+.photo-nav button:hover { background: var(--green-100); }
+
+/* where the open trail starts and ends: a labelled dot on the map */
+.trail-end[hidden] { display: none; }
+.trail-end { position: relative; width: 14px; height: 14px; pointer-events: none; }
+.trail-end-label { position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%);
+  padding: 1px 8px 2px; border-radius: var(--radius-pill); font-family: var(--font-label); font-size: 12.5px; line-height: 1.35; white-space: nowrap;
+  background: var(--green-900); color: #fff; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.trail-end-dot { display: block; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--green-900); border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px var(--green-900); }
+.trail-end.end .trail-end-label { background: #fff; color: var(--green-900); border-color: var(--green-900); }
+.trail-end.end .trail-end-dot { background: #fff; border-color: var(--green-900); box-shadow: 0 0 0 1.5px #fff; }
+
+/* the overview's steepest running slope, highest cross slope and narrowest width: buttons that take the map there */
+table.glance button.peak { all: unset; cursor: pointer; border-radius: var(--radius-pill); padding: 1px 6px 1px 0; margin: -1px 0; }
+table.glance button.peak:hover, table.glance button.peak:focus-visible { background: #f6ecc9; box-shadow: 0 0 0 1.5px #c8961a; }
+table.glance button.peak:focus-visible { outline: 3px solid #1f6f78; outline-offset: 2px; }
+.peak-flag { padding: 1px 9px 2px; border-radius: var(--radius-pill); font-family: var(--font-label); font-size: 12.5px; line-height: 1.35; white-space: nowrap;
+  background: #1c1a16; color: #fff; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); pointer-events: none; }
+
+/* the hover card's two widths: one to a line, each kept whole */
+#hover-card .wpair { display: inline-block; white-space: nowrap; text-align: right; line-height: 1.3; }
+#hover-card .wpair small { display: inline; font-weight: 400; }
+
+/* every close button is an X in a round button, never the word */
+.lightbox .close, .layers-panel > header .close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; line-height: 0; cursor: pointer; }
+.lightbox .close:hover, .layers-panel > header .close:hover { background: var(--green-100); }
+#hover-card .lim-result { margin: 5px 0 2px; }
+#hover-card .lim-result .chip { display: inline-block; }
+#hover-card small.lim { display: block; margin-top: 1px; font-size: 11px; color: var(--grey-700); white-space: nowrap; }
+
+/* ---------- list view (2026-12): a bar that stays put, tables with nothing frozen, park headings, photo cards ---------- */
+.list { display: flex; flex-direction: column; overflow: hidden; padding: 0; background: #fff; }
+/* (the list is switched off with the hidden attribute; a display rule of its own must not undo that) */
+.list[hidden] { display: none; }
+.list-bar { flex: none; gap: 10px 14px; padding: 10px 18px; }
+.list-bar .count { margin: 0 auto 0 0; font-family: var(--font-body); font-size: 13.5px; color: var(--grey-700); }
+.list-body { flex: 1; min-height: 0; overflow: auto; background: #fff; }
+.list-body:focus { outline: none; }
+.list-find { position: relative; display: inline-flex; align-items: center; }
+.list-find svg { position: absolute; left: 11px; color: var(--grey-700); pointer-events: none; }
+.list-find input { width: 200px; padding: 6px 12px 6px 31px; border: 1px solid #b9b4a8; border-radius: var(--radius-pill); background: #fff; font: inherit; font-size: 14px; color: var(--grey-900); }
+.list-find input::placeholder { color: var(--grey-700); }
+.list-sort { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13.5px; color: var(--grey-700); }
+.list-sort select { padding: 5px 8px; border: 1px solid #b9b4a8; border-radius: 8px; background: #fff; font: inherit; font-size: 14px; color: var(--grey-900); }
+
+/* the table: quiet headings, one line a row where the words allow, the name leading */
+.list table.data { width: 100%; font-size: 14px; }
+.list table.data th, .list table.data td { padding: 8px 8px; vertical-align: middle; border-bottom: 1px solid #eeebe4; }
+.list table.data th:first-child, .list table.data td:first-child { padding-left: 18px; }
+.list table.data th:last-child, .list table.data td:last-child { padding-right: 18px; }
+.list table.data thead th, .list table.data thead td { background: var(--paper); border-bottom: 0; }
+.list table.data thead tr.groups th { background: var(--paper); color: var(--grey-900); border-left: 0; padding: 0 6px; font-size: 12.5px; vertical-align: bottom; }
+.list table.data thead tr.groups th > span { display: block; padding: 5px 4px 4px; border-bottom: 2px solid #b4c4a6; white-space: nowrap; }
+.list table.data thead tr.groups th .ico { filter: none; }
+.list table.data thead tr.groups td { background: var(--paper); }
+.list table.data thead tr:not(.groups) th { font-size: 12.5px; color: var(--grey-700); padding-top: 6px; padding-bottom: 6px; box-shadow: inset 0 -1px 0 #cfd8c4; }
+.list table.data thead th.num { text-align: right; }
+.list table.data thead th button { color: inherit; cursor: pointer; border-radius: 4px; }
+.list table.data thead th button:hover { color: var(--green-900); text-decoration: underline; text-underline-offset: 3px; }
+.list table.data thead th[aria-sort] { color: var(--green-900); }
+.list table.data thead th[aria-sort] button { font-weight: 700; }
+.list table.data tbody tr:hover > td { background: #f3f6ee; }
+.list table.data tbody tr[data-open] { cursor: pointer; }
+.list table.data td.name { white-space: normal; min-width: 170px; max-width: 250px; }
+.list table.data td.name .linkish { white-space: normal; line-height: 1.25; }
+.list table.data td.name .linkish { font-size: 14.5px; }
+.list table.data td.soft { font-size: 13px; color: var(--grey-700); max-width: 24ch; }
+.list table.data td.soft > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.list table.data td { max-width: 40ch; }
+.list table.data a.sheet { display: inline-block; padding: 1px 9px; border: 1px solid #b4c4a6; border-radius: var(--radius-pill); color: var(--green-900); font-family: var(--font-label); font-size: 12px; text-decoration: none; }
+.list table.data a.sheet:hover { background: var(--green-100); }
+
+/* a park's heading over its rows or its photos */
+.list table.data tr.band th, .list h3.band { text-align: left; background: var(--green-100); padding: 9px 18px 7px; border-bottom: 1px solid #cfd8c4; font-weight: 400; }
+.list h3.band { margin: 0; }
+.list .band .linkish { border: 0; background: none; padding: 0; color: var(--green-900); font-family: var(--font-head); font-size: 16px; font-weight: 700; cursor: pointer; }
+.list .band .linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+.list .band small { margin-left: 10px; font-family: var(--font-body); font-size: 13px; color: var(--grey-700); }
+.list tbody[hidden], .list section[hidden] { display: none; }
+
+/* photos: cards, each with the barrier's header as in the map popup */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; padding: 12px 18px 20px; }
+.pcard { display: flex; flex-direction: column; background: #fff; border: 1px solid #dcd8cd; border-radius: 10px; overflow: hidden; }
+.pcard[hidden] { display: none; }
+.pcard-h { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: color-mix(in srgb, var(--bc) 20%, #fff); border-bottom: 2px solid var(--bc); }
+.pcard-h .ph-icons { display: flex; gap: 3px; flex: none; }
+.pcard-h .ph-icons img { display: block; width: 22px; height: 22px; }
+.pcard-h .ph-types { display: block; font-family: var(--font-head); font-size: 14.5px; font-weight: 700; line-height: 1.2; color: color-mix(in srgb, var(--bc) 70%, #000); }
+.pcard-trail { display: block; font-size: 12.5px; line-height: 1.25; color: var(--grey-700); }
+.pcard .imgbtn { display: block; padding: 0; border: 0; background: #ece8df; cursor: zoom-in; }
+.pcard .imgbtn img { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; }
+.pcard-b { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 10px 12px 10px; }
+.pcard-b p { margin: 0; font-size: 13.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard-b footer { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: auto; font-size: 12px; color: var(--grey-700); }
+.pcard-b footer .linkish { flex: none; border: 0; background: none; padding: 0; color: var(--teal-700); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.pcard-b footer .linkish:hover { text-decoration: underline; }
+.list table.data td.trails { white-space: normal; min-width: 200px; max-width: 340px; line-height: 1.35; }
+.list table.data td.trails .linkish { white-space: nowrap; font-weight: 600; }
+.list table.data td.trails .sep { color: var(--grey-700); }
+.list table.data td.keep { white-space: nowrap; }
+.list table.data td.desc { max-width: none; min-width: 240px; font-size: 13.5px; line-height: 1.4; white-space: normal; }
+.list table.data td .imgbtn { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.list table.data td .imgbtn img { width: 72px; height: 72px; }
+/* a row's result against the limits on show: the map's own three colours */
+.lim-chip { display: inline-block; padding: 1px 9px; border-radius: var(--radius-pill); font-family: var(--font-data); font-size: 12px; white-space: nowrap; }
+.lim-chip.pass { background: #1c7c74; color: #fff; }
+.lim-chip.fail { background: #e2572b; color: #1c1a16; }
+.lim-chip.unknown { background: #bdb8ab; color: var(--grey-900); }
+.list table.data td.keep { white-space: nowrap; }
+
+/* Every photo thumbnail is a square, whichever way the photo was taken: the middle of the
+   photo fills it. (The enlarged photo is shown whole.) */
+.pop.photo .pop-body > .imgbtn img { height: auto; aspect-ratio: 1 / 1; max-height: none; object-fit: cover; }
+.photo-card img { height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.mini-photo { width: 190px; }
+.mini-photo > img { height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+/* smaller cards in the list: tighter header and text */
+.pcard-h { padding: 6px 10px; gap: 7px; }
+.pcard-h .ph-icons img { width: 20px; height: 20px; }
+.pcard-h .ph-types { font-size: 13.5px; }
+.pcard-trail { font-size: 12px; }
+.pcard-b { padding: 8px 10px 9px; gap: 6px; }
+.pcard-b p { font-size: 13px; line-height: 1.35; -webkit-line-clamp: 3; }
+.pcard-b footer { flex-wrap: wrap; font-size: 11.5px; }
+.pcard-b footer .linkish { font-size: 12.5px; }
+
+/* "Set surface aside": one switch, the same in the Standards group and under Filter limits */
+.surf-aside { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 14px; }
+.surf-aside .seg-control { margin-left: auto; }
+.surf-aside .seg-control button { padding: 4px 11px; font-size: 13px; }
+.surf-note { margin: 4px 0 8px; padding: 6px 9px; border-left: 3px solid var(--teal-700); background: var(--teal-100); font-size: 12.5px; line-height: 1.35; color: var(--grey-900); }
+
+/* photo cards: every heading the same height, one line for the type and one for the trail */
+.pcard-h { height: 46px; box-sizing: border-box; }
+.pcard-h > div { min-width: 0; }
+.pcard-h .ph-types, .pcard-trail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pcard-b p { min-height: calc(3 * 1.35em); }
+/* the standards key: a length, then its share, in two columns that line up */
+.check-key span.pc { margin-left: 0; width: 4.2ch; text-align: right; color: var(--grey-900); font-weight: 600; }
+/* trail width key: the map's own line, outline and inside, at its real thickness */
+.sizebar { height: 26px; }
+.sizebar i { box-sizing: border-box; border: 0 solid #4a4338; border-radius: 0; min-height: 1px; }
+
+/* photo actions: show on the map, save the file */
+.pcard-h .head-btns { margin: 0 -6px 0 auto; }
+.pcard-h .head-btn { color: color-mix(in srgb, var(--bc) 75%, #000); }
+.pcard-h .head-btn:hover { background: rgba(255, 255, 255, .6); }
+a.head-btn { text-decoration: none; }
+.photo-save { margin: 8px 0 0; }
+.pc-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: inherit; }
+.photo-card .pc-acts .save { display: inline-flex; color: var(--teal-700); }
+
+/* the side panel folds away: a small handle on its edge, which stays at the left of the page */
+/* (the panel is taken out of the grid, so the stage is the only column: with two columns it would fall into the first, empty one) */
+.layout.panel-off { grid-template-columns: 1fr; }
+.layout.panel-off > .panel { display: none; }
+.panel-toggle { position: absolute; left: 0; top: 50%; z-index: 7; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 54px; padding: 0; border: 1px solid #b4c4a6; border-left: 0; border-radius: 0 9px 9px 0; background: var(--paper); color: var(--green-900); cursor: pointer; box-shadow: 1px 0 4px rgba(0, 0, 0, .12); }
+.panel-toggle:hover { background: var(--green-100); }
+.panel-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+
+/* proof of concept: "Smallest fixes, biggest gain" */
+.group.wins .gh-r .tag { font-size: 11.5px; }
+.win-rank .num { color: var(--grey-900); font-weight: 600; }
+.win-rank .num small { font-weight: 400; }
+.win-list { list-style: none; counter-reset: w; margin: 6px 0 0; padding: 0; }
+.win-list li { counter-increment: w; }
+.win-list button { display: flex; align-items: baseline; gap: 8px; width: calc(100% + 12px); margin: 0 -6px; padding: 5px 6px; border: 0; border-radius: 8px; background: none; text-align: left; font: inherit; font-size: 13.5px; cursor: pointer; }
+.win-list button::before { content: counter(w) "."; flex: none; width: 2.2ch; font-family: var(--font-data); font-size: 12px; color: var(--grey-700); }
+.win-list button:hover { background: var(--green-100); }
+.win-list .nm { flex: 1; font-family: var(--font-data); font-size: 12.5px; }
+.win-list .nm small { display: block; font-family: var(--font-body); font-size: 11.5px; color: var(--grey-700); }
+.win-list .why { flex: none; max-width: 46%; text-align: right; font-size: 12.5px; color: var(--grey-900); }
+/* the column headings (second heading row) wrap onto two lines where a name is long, so a long
+   name does not make its column wide */
+.list table.data thead tr:not(.groups) th { white-space: normal; vertical-align: bottom; line-height: 1.2; max-width: 11ch; }
+.list table.data thead tr:not(.groups) th:first-child { max-width: none; }
+.list table.data thead tr:not(.groups) th button { text-align: inherit; line-height: 1.2; white-space: normal; }
+
+/* list bar: the count leads; cards / list as two icon buttons; temporary / permanent as tick boxes */
+.list-bar .count { margin: 0; font-weight: 600; color: var(--grey-900); }
+.list-bar #csv { margin-left: auto; }
+.seg-control.icon-pick button { padding: 5px 9px; }
+.seg-control.icon-pick svg { display: block; }
+.list-ticks { display: inline-flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--grey-900); }
+.list-ticks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.list-ticks input { width: 15px; height: 15px; margin: 0; accent-color: var(--teal-700); }
+/* a length with its share under it */
+.list table.data td.len-share small.pc { display: block; font-size: 11.5px; color: var(--grey-700); }
+
+/* Files tab: a line under a heading that says what is in the group */
+.files-hint { margin: 0 0 6px; padding: 0; font-size: 13px; line-height: 1.4; color: var(--grey-700); }
+
+/* a photo's popup never stands taller than the map: its text scrolls, the heading and the previous / next row stay */
+.pop.photo { display: flex; flex-direction: column; max-height: var(--pop-max, none); }
+.pop.photo > .pop-head, .pop.photo > .photo-nav { flex: none; }
+.pop.photo > .pop-body { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; }
+
+.key-note { margin: 2px 0 8px; font-size: 12px; line-height: 1.35; color: var(--grey-700); }
+
+/* the barrier type chooser of the photos list: a pill that opens a list, each type with its symbol */
+.type-pick { position: relative; display: inline-block; }
+.type-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 210px; padding: 5px 10px 5px 12px; border: 1px solid #b9b4a8; border-radius: var(--radius-pill); background: #fff; color: var(--grey-900); font: inherit; font-size: 14px; cursor: pointer; }
+.type-btn:hover, .type-btn[aria-expanded="true"] { border-color: var(--teal-700); }
+.type-btn .type-now { display: inline-flex; align-items: center; gap: 7px; flex: 1; white-space: nowrap; }
+.type-btn .type-now img, .type-menu img { display: block; width: 20px; height: 20px; flex: none; }
+.type-btn > svg { flex: none; color: var(--grey-700); }
+.type-menu { position: absolute; left: 0; top: calc(100% + 5px); z-index: 12; min-width: 100%; width: max-content; max-height: 340px; overflow-y: auto; margin: 0; padding: 5px; list-style: none;
+  background: #fff; border: 1px solid #cfd8c4; border-radius: 12px; box-shadow: 0 6px 22px rgba(0, 0, 0, .18); }
+.type-menu:focus { outline: none; }
+.type-menu li { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px; border-radius: 8px; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.type-menu li .type-ico { width: 20px; height: 20px; flex: none; }
+.type-menu li .type-name { flex: 1; }
+.type-menu li small { margin-left: 14px; font-family: var(--font-data); font-size: 12px; color: var(--grey-700); }
+.type-menu li.at { background: var(--green-100); }
+.type-menu li[aria-selected="true"] { background: var(--teal-100); font-weight: 600; }
+.type-menu li[aria-selected="true"].at { box-shadow: inset 0 0 0 1.5px var(--teal-700); }
+.type-menu[hidden] { display: none; }
+.list-bar { position: relative; z-index: 8; }
+
+/* "Share meeting standards": a name on one line, one bar, two shares */
+table.shares { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13.5px; }
+table.shares th, table.shares td { padding: 4px 0; vertical-align: middle; }
+table.shares thead th { font-family: var(--font-label); font-weight: 400; font-size: 12px; color: var(--grey-700); text-align: right; white-space: nowrap; padding-bottom: 3px; }
+table.shares thead th:first-child { text-align: left; }
+table.shares thead th i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .3); vertical-align: -1px; }
+table.shares tbody th { width: 45%; text-align: left; font-weight: 400; padding-right: 10px; }
+table.shares tbody th .back { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: var(--teal-700); font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+table.shares tbody th .back:hover { text-decoration: underline; }
+table.shares td.track { padding-right: 10px; }
+table.shares td.track span { position: relative; display: block; height: 12px; border-radius: 3px; background: #ece8df; box-shadow: inset 0 0 0 1px #c9c4b7; overflow: hidden; }
+table.shares td.track i { position: absolute; left: 0; top: 0; bottom: 0; }
+table.shares td.track i.oda { background: #8fd3c4; }
+table.shares td.track i.aba { background: #1c7c74; }
+table.shares td.num, table.shares thead th:nth-child(n+3) { width: 42px; }
+table.shares td.num { text-align: right; font-family: var(--font-data); font-size: 12px; white-space: nowrap; }
+table.shares tbody tr + tr th, table.shares tbody tr + tr td { border-top: 1px solid #efece5; }
+/* park names are shown whole: the name column is as wide as the longest of them needs */
+table.shares.parks tbody th { width: 59%; padding-right: 8px; }
+table.shares.parks td.num, table.shares.parks thead th:nth-child(n+3) { width: 38px; }
+table.shares.parks td.track { padding-right: 4px; }
