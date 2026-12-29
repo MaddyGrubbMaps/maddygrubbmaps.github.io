@@ -22,6 +22,14 @@
   "url": "https://maddygrubbmaps.com",
   "label": "Created by Maddy Grubb Maps: maddygrubbmaps.com"
  },
+ "brand": {
+  "logo": "brand/logo.png",
+  "url": "https://maddygrubbmaps.com/",
+  "alt": "Maddy Grubb Maps home page",
+  "plain": true,
+  "ratio": 0.907,
+  "height_px": 38
+ },
  "analytics": {
   "ga4": null
  },

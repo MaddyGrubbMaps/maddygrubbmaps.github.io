@@ -124,6 +124,14 @@
       return r.json();
     });
     PROJECT = await get("project.json");
+    if (PROJECT.brand?.logo && !$(".brand-logo")) {          // the maker's logo, first in the header, linked to their site
+      const b = PROJECT.brand, el = document.createElement(b.url ? "a" : "span");
+      el.className = b.plain ? "brand-logo plain" : "brand-logo";       // plain: a reversed wordmark, straight on the header
+      if (b.url) { el.href = b.url; el.target = "_blank"; el.rel = "noopener"; el.setAttribute("aria-label", `${b.alt} (opens in a new tab)`); }
+      el.innerHTML = `<img src="${esc(b.logo)}" alt="${b.url ? "" : esc(b.alt)}" width="${b.plain ? Math.round((b.height_px || 26) * (b.ratio || 1)) : 40}" height="${b.plain ? (b.height_px || 26) : 40}">`;
+      if (b.plain && b.height_px) el.style.height = `${b.height_px}px`;
+      $(".bar").prepend(el);
+    }
     startAnalytics();
     SEC = `${PROJECT.section_length_m} m`;
     const [meta, trails, segments, trailLines, photos, parkLabels, places, parkShapes] = await Promise.all([

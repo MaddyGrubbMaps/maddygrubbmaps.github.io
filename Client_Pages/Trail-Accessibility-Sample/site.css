@@ -4,6 +4,12 @@
 /* ---------- one header: name, park, trail search, map | list, settings ---------- */
 .bar { gap: 20px; }
 .brand { flex: none; }
+/* a maker's logo ("brand" in the settings): on a paper disc, since the mark is drawn for a light ground */
+.brand-logo { flex: none; display: flex; width: 46px; height: 46px; padding: 3px; border-radius: 50%; background: #F6F1E7; margin-right: -8px; }
+.brand-logo img { width: 100%; height: 100%; display: block; }
+.brand-logo.plain { width: auto; height: 26px; padding: 0; border-radius: 0; background: none; margin-right: 0; }
+.brand-logo.plain img { width: auto; height: 100%; }
+.brand-logo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .bar h1 a { color: inherit; text-decoration: none; }
 .bar h1 a:hover { text-decoration: underline; }
 .switches { flex: 1; min-width: 0; justify-content: flex-end; gap: 12px; }
